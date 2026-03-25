@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Webrixa - Website Strict Blocker",
+  "version": "1.0.0",
+  "description": "Webrixa blocks sites with daily time limits or strict password mode. Same rules in Incognito when you allow it in Chrome.",
+  "incognito": "spanning",
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_title": "Webrixa - Website Strict Blocker",
+    "default_popup": "options.html",
+    "default_icon": {
+      "16": "icons/icon.png",
+      "48": "icons/icon.png",
+      "128": "icons/icon.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "blocked.js", "styles.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

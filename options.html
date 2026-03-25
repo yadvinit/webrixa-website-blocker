@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webrixa - Website Strict Blocker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body.popup {
+        min-width: 360px;
+        max-height: 600px;
+        overflow-y: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .brand img {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 1.1rem;
+        line-height: 1.25;
+      }
+    </style>
+  </head>
+  <body class="popup">
+    <div class="wrap">
+      <div class="brand">
+        <img src="icons/icon.png" width="56" height="56" alt="Webrixa" />
+        <h1>Webrixa — Website Strict Blocker</h1>
+      </div>
+      <p class="muted">Block listed hosts in Chrome. Normal: daily limit (0–12 hrs) with optional extra time. Strict: password unlock for a short session.</p>
+
+      <h2>Incognito</h2>
+      <div class="card" id="incognitoCard">
+        <p class="muted" style="margin-top: 0">
+          By default, blocking applies in <strong>normal and Incognito</strong> (same site list and limits). Chrome asks you to
+          allow that once.
+        </p>
+        <label class="chk-row">
+          <input type="checkbox" id="chkIncognitoPreferred" checked />
+          <span>Also block in Incognito (recommended)</span>
+        </label>
+        <p id="incognitoHintOff" class="muted" style="display: none; margin: 10px 0 0">
+          Optional: keep <strong>Allow in Incognito</strong> turned <em>off</em> for this extension in Chrome if you only want
+          blocking in normal windows.
+        </p>
+        <p id="incognitoStatus" class="muted" style="margin: 10px 0 0"></p>
+        <div id="incognitoWarn" class="note" style="display: none; margin-top: 10px">
+          Turn on <strong>Allow in Incognito</strong> for Webrixa, then return here.
+          <div style="margin-top: 8px">
+            <button type="button" id="btnOpenExt">Open this extension in Chrome settings</button>
+          </div>
+        </div>
+      </div>
+
+      <h2>Add site</h2>
+      <div class="card">
+        <div class="row">
+          <div style="flex: 2; min-width: 140px">
+            <label for="host">Domain (e.g. youtube.com)</label>
+            <input type="text" id="host" placeholder="example.com" autocomplete="off" />
+          </div>
+          <div style="flex: 1; min-width: 120px">
+            <label for="mode">Mode</label>
+            <select id="mode">
+              <option value="normal">Normal (daily limit)</option>
+              <option value="strict">Strict (password)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row" id="rowLimit">
+          <div style="flex: 1; min-width: 120px">
+            <label for="limitMin">Daily limit (minutes, 0–720 = 0–12 hr)</label>
+            <input type="number" id="limitMin" min="0" max="720" value="180" />
+          </div>
+        </div>
+        <div class="row" style="justify-content: flex-end; margin-top: 4px">
+          <button type="button" id="btnAdd">Add</button>
+        </div>
+        <div id="addMsg" class="err"></div>
+      </div>
+
+      <h2>Blocked sites</h2>
+      <div class="card" id="listCard">
+        <div id="siteList" class="muted">No sites yet.</div>
+      </div>
+
+      <h2>Strict password</h2>
+      <div class="card">
+        <p class="muted" style="margin-top: 0">Used only for <strong>strict</strong> sites. Stored as hash (not plaintext).</p>
+        <div class="row">
+          <div style="flex: 1">
+            <label for="pwd1">New password</label>
+            <input type="password" id="pwd1" autocomplete="new-password" />
+          </div>
+          <div style="flex: 1">
+            <label for="pwd2">Confirm</label>
+            <input type="password" id="pwd2" autocomplete="new-password" />
+          </div>
+        </div>
+        <button type="button" id="btnSavePwd">Save password</button>
+        <div id="pwdMsg"></div>
+      </div>
+
+      <p class="muted" style="font-size: 12px; margin-top: 20px">
+        This extension cannot block sites if it is disabled or in another browser. For strongest self-control, pair with OS controls you trust.
+      </p>
+    </div>
+    <script src="crypto-utils.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
